@@ -1,0 +1,327 @@
+[
+    {
+        "label": "os",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "os",
+        "description": "os",
+        "detail": "os",
+        "documentation": {}
+    },
+    {
+        "label": "sqlite3",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "sqlite3",
+        "description": "sqlite3",
+        "detail": "sqlite3",
+        "documentation": {}
+    },
+    {
+        "label": "subprocess",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "subprocess",
+        "description": "subprocess",
+        "detail": "subprocess",
+        "documentation": {}
+    },
+    {
+        "label": "psutil",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "psutil",
+        "description": "psutil",
+        "detail": "psutil",
+        "documentation": {}
+    },
+    {
+        "label": "math",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "math",
+        "description": "math",
+        "detail": "math",
+        "documentation": {}
+    },
+    {
+        "label": "threading",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "threading",
+        "description": "threading",
+        "detail": "threading",
+        "documentation": {}
+    },
+    {
+        "label": "requests",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "requests",
+        "description": "requests",
+        "detail": "requests",
+        "documentation": {}
+    },
+    {
+        "label": "Flask",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "render_template",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "request",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "jsonify",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "g",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "session",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "send_from_directory",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "secure_filename",
+        "importPath": "werkzeug.utils",
+        "description": "werkzeug.utils",
+        "isExtraImport": true,
+        "detail": "werkzeug.utils",
+        "documentation": {}
+    },
+    {
+        "label": "get_db",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def get_db():\n    if \"db\" not in g:\n        g.db = sqlite3.connect(DB_NAME)\n        g.db.row_factory = sqlite3.Row\n    return g.db\n@app.teardown_appcontext\ndef close_db(exception):\n    db = g.pop(\"db\", None)\n    if db:\n        db.close()",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "close_db",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def close_db(exception):\n    db = g.pop(\"db\", None)\n    if db:\n        db.close()\ndef init_db():\n    with app.app_context():\n        db = get_db()\n        db.execute(\"\"\"\n            CREATE TABLE IF NOT EXISTS history (\n                id INTEGER PRIMARY KEY AUTOINCREMENT,",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "init_db",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def init_db():\n    with app.app_context():\n        db = get_db()\n        db.execute(\"\"\"\n            CREATE TABLE IF NOT EXISTS history (\n                id INTEGER PRIMARY KEY AUTOINCREMENT,\n                command TEXT NOT NULL,\n                output TEXT NOT NULL\n            )\n        \"\"\")",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "get_cwd",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def get_cwd():\n    if \"cwd\" not in session:\n        session[\"cwd\"] = BASE_DIR\n    return session[\"cwd\"]\ndef set_cwd(path):\n    session[\"cwd\"] = path\ndef run_math(command):\n    try:\n        result = eval(command, {\"__builtins__\": None}, ALLOWED_MATH)\n        return str(result)",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "set_cwd",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def set_cwd(path):\n    session[\"cwd\"] = path\ndef run_math(command):\n    try:\n        result = eval(command, {\"__builtins__\": None}, ALLOWED_MATH)\n        return str(result)\n    except Exception:\n        return None\ndef simulate_pip(command):\n    parts = command.split()",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "run_math",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def run_math(command):\n    try:\n        result = eval(command, {\"__builtins__\": None}, ALLOWED_MATH)\n        return str(result)\n    except Exception:\n        return None\ndef simulate_pip(command):\n    parts = command.split()\n    if len(parts) >= 3 and parts[0] == \"pip\" and parts[1] == \"install\":\n        packages = parts[2:]",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "simulate_pip",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def simulate_pip(command):\n    parts = command.split()\n    if len(parts) >= 3 and parts[0] == \"pip\" and parts[1] == \"install\":\n        packages = parts[2:]\n        return f\"📦 Successfully installed: {', '.join(packages)}\"\n    return None\ndef schedule_command(cmd, delay):\n    threading.Timer(delay, lambda: run_command(cmd)).start()\n    return f\"⏰ Scheduled '{cmd}' to run in {delay} seconds\"\ndef run_command(cmd):",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "schedule_command",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def schedule_command(cmd, delay):\n    threading.Timer(delay, lambda: run_command(cmd)).start()\n    return f\"⏰ Scheduled '{cmd}' to run in {delay} seconds\"\ndef run_command(cmd):\n    cmd = cmd.strip()\n    if not cmd:\n        return \"\"\n    parts = cmd.split()\n    first = parts[0].lower()\n    if first in aliases:",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "run_command",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def run_command(cmd):\n    cmd = cmd.strip()\n    if not cmd:\n        return \"\"\n    parts = cmd.split()\n    first = parts[0].lower()\n    if first in aliases:\n        cmd = aliases[first]\n        parts = cmd.split()\n        first = parts[0].lower()",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "index",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def index():\n    return render_template(\"index.html\")\n@app.route(\"/run\", methods=[\"POST\"])\ndef run():\n    data = request.get_json()\n    command = data.get(\"command\", \"\").strip()\n    output = run_command(command)\n    if command.lower() != 'history':\n        db = get_db()\n        db.execute(\"INSERT INTO history (command, output) VALUES (?, ?)\", (command, output))",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "run",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def run():\n    data = request.get_json()\n    command = data.get(\"command\", \"\").strip()\n    output = run_command(command)\n    if command.lower() != 'history':\n        db = get_db()\n        db.execute(\"INSERT INTO history (command, output) VALUES (?, ?)\", (command, output))\n        db.commit()\n    return jsonify({\"output\": output})\n@app.route(\"/upload\", methods=[\"POST\"])",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "upload_file",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def upload_file():\n    file = request.files['file']\n    filename = secure_filename(file.filename)\n    path = os.path.join(UPLOAD_FOLDER, filename)\n    file.save(path)\n    return jsonify({\"output\": f\"✅ File '{filename}' uploaded.\"})\n@app.route(\"/download/<filename>\")\ndef download_file(filename):\n    filename = secure_filename(filename)\n    return send_from_directory(UPLOAD_FOLDER, filename, as_attachment=True)",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "download_file",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def download_file(filename):\n    filename = secure_filename(filename)\n    return send_from_directory(UPLOAD_FOLDER, filename, as_attachment=True)\n@app.route(\"/save\", methods=[\"POST\"])\ndef save_file():\n    data = request.json\n    filename = secure_filename(data['filename'])\n    path = os.path.join(get_cwd(), filename)\n    with open(path, \"w\") as f:\n        f.write(data['content'])",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "save_file",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def save_file():\n    data = request.json\n    filename = secure_filename(data['filename'])\n    path = os.path.join(get_cwd(), filename)\n    with open(path, \"w\") as f:\n        f.write(data['content'])\n    return jsonify({\"output\": f\"File '{filename}' saved.\"})\n@app.route('/interpret', methods=['POST'])\ndef interpret_command():\n    data = request.json",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "interpret_command",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def interpret_command():\n    data = request.json\n    natural_query = data.get('query')\n    if not natural_query:\n        return jsonify({'error': 'No query provided'}), 400\n    api_key = os.environ.get(\"GEMINI_API_KEY\")\n    if not api_key:\n        return jsonify({'error': 'API key not configured'}), 500\n    url = f\"https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key={api_key}\"\n    system_prompt = (",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "app",
+        "kind": 5,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "app = Flask(__name__)\napp.secret_key = os.environ.get(\"FLASK_SECRET\", \"e3f5b8c1a7d4e9f1b2c3d4e5f67890123456789abcdef0123456789abcdef01\")\nBASE_DIR = os.path.abspath(\".\")\nUPLOAD_FOLDER = os.path.join(BASE_DIR, \"uploads\")\nos.makedirs(UPLOAD_FOLDER, exist_ok=True)\nDB_NAME = \"PyShell.db\"\naliases = {}\nALLOWED_MATH = {k: v for k, v in math.__dict__.items() if not k.startswith(\"__\")}\ndef get_db():\n    if \"db\" not in g:",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "app.secret_key",
+        "kind": 5,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "app.secret_key = os.environ.get(\"FLASK_SECRET\", \"e3f5b8c1a7d4e9f1b2c3d4e5f67890123456789abcdef0123456789abcdef01\")\nBASE_DIR = os.path.abspath(\".\")\nUPLOAD_FOLDER = os.path.join(BASE_DIR, \"uploads\")\nos.makedirs(UPLOAD_FOLDER, exist_ok=True)\nDB_NAME = \"PyShell.db\"\naliases = {}\nALLOWED_MATH = {k: v for k, v in math.__dict__.items() if not k.startswith(\"__\")}\ndef get_db():\n    if \"db\" not in g:\n        g.db = sqlite3.connect(DB_NAME)",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "BASE_DIR",
+        "kind": 5,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "BASE_DIR = os.path.abspath(\".\")\nUPLOAD_FOLDER = os.path.join(BASE_DIR, \"uploads\")\nos.makedirs(UPLOAD_FOLDER, exist_ok=True)\nDB_NAME = \"PyShell.db\"\naliases = {}\nALLOWED_MATH = {k: v for k, v in math.__dict__.items() if not k.startswith(\"__\")}\ndef get_db():\n    if \"db\" not in g:\n        g.db = sqlite3.connect(DB_NAME)\n        g.db.row_factory = sqlite3.Row",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "UPLOAD_FOLDER",
+        "kind": 5,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "UPLOAD_FOLDER = os.path.join(BASE_DIR, \"uploads\")\nos.makedirs(UPLOAD_FOLDER, exist_ok=True)\nDB_NAME = \"PyShell.db\"\naliases = {}\nALLOWED_MATH = {k: v for k, v in math.__dict__.items() if not k.startswith(\"__\")}\ndef get_db():\n    if \"db\" not in g:\n        g.db = sqlite3.connect(DB_NAME)\n        g.db.row_factory = sqlite3.Row\n    return g.db",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "DB_NAME",
+        "kind": 5,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "DB_NAME = \"PyShell.db\"\naliases = {}\nALLOWED_MATH = {k: v for k, v in math.__dict__.items() if not k.startswith(\"__\")}\ndef get_db():\n    if \"db\" not in g:\n        g.db = sqlite3.connect(DB_NAME)\n        g.db.row_factory = sqlite3.Row\n    return g.db\n@app.teardown_appcontext\ndef close_db(exception):",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "aliases",
+        "kind": 5,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "aliases = {}\nALLOWED_MATH = {k: v for k, v in math.__dict__.items() if not k.startswith(\"__\")}\ndef get_db():\n    if \"db\" not in g:\n        g.db = sqlite3.connect(DB_NAME)\n        g.db.row_factory = sqlite3.Row\n    return g.db\n@app.teardown_appcontext\ndef close_db(exception):\n    db = g.pop(\"db\", None)",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "ALLOWED_MATH",
+        "kind": 5,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "ALLOWED_MATH = {k: v for k, v in math.__dict__.items() if not k.startswith(\"__\")}\ndef get_db():\n    if \"db\" not in g:\n        g.db = sqlite3.connect(DB_NAME)\n        g.db.row_factory = sqlite3.Row\n    return g.db\n@app.teardown_appcontext\ndef close_db(exception):\n    db = g.pop(\"db\", None)\n    if db:",
+        "detail": "app",
+        "documentation": {}
+    }
+]
