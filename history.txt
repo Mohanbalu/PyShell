@@ -1,0 +1,13 @@
+ls||.git
+.vscode
+app.py
+PyShell.db
+README.md
+requirements.txt
+source
+static
+templates
+terminal.db
+uploads
+venv
+cd||No such directory: C:\Users\mohan
